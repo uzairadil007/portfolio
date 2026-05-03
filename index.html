@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UGC by Rimsha — Content Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Helvetica+Neue:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --lav-deep:   #b3b0f5;
+    --lav-mid:    #c5c3f8;
+    --lav-soft:   #d5d3fa;
+    --lav-pale:   #e5e4fc;
+    --lav-ghost:  #f3f2ff;
+    --white:      #ffffff;
+    --text-dark:  #2a2760;
+    --text-mid:   #5a577a;
+    --text-light: #8e8baa;
+    --accent:     #9996e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .serif { font-family: 'Cormorant Garamond', serif; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--lav-pale);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; letter-spacing: 0.05em;
+    color: var(--text-dark); text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); font-style: italic; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-mid); text-decoration: none; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--lav-deep); color: var(--white);
+    border: none; padding: 10px 24px; border-radius: 50px;
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; font-weight: 500; transition: background .2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--lav-ghost) 0%, var(--lav-pale) 40%, var(--lav-soft) 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 40px 80px;
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--lav-mid) 0%, transparent 70%);
+    opacity: 0.5;
+  }
+  #hero::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--lav-deep) 0%, transparent 70%);
+    opacity: 0.3;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--white); color: var(--accent);
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 8px 20px; border-radius: 50px; margin-bottom: 28px;
+    border: 1px solid var(--lav-soft);
+    font-weight: 500;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--text-dark); margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+  .hero-name em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 0.9rem; letter-spacing: 0.06em; color: var(--text-mid);
+    text-transform: uppercase; margin-bottom: 32px; font-weight: 300;
+  }
+  .hero-desc {
+    font-size: 1.05rem; line-height: 1.8; color: var(--text-mid);
+    max-width: 520px; margin: 0 auto 48px; font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--lav-deep); color: var(--white);
+    padding: 14px 36px; border-radius: 50px; text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500; transition: all .25s; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--text-dark);
+    padding: 14px 36px; border-radius: 50px; text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500; transition: all .25s; border: 1.5px solid var(--lav-deep);
+    cursor: pointer;
+  }
+  .btn-outline:hover { background: var(--lav-ghost); transform: translateY(-2px); }
+
+  /* Social strip */
+  .social-strip {
+    display: flex; gap: 20px; justify-content: center; margin-top: 52px;
+    flex-wrap: wrap;
+  }
+  .social-link {
+    display: flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--white); border: 1.5px solid var(--lav-soft);
+    color: var(--accent); font-size: 1rem;
+    text-decoration: none; transition: all .2s;
+    box-shadow: 0 2px 12px rgba(179,176,245,0.2);
+  }
+  .social-link:hover { background: var(--lav-deep); color: var(--white); transform: translateY(-3px); }
+
+  /* ── SECTION WRAPPER ── */
+  section { padding: 90px 60px; }
+  .section-tag {
+    font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 300; color: var(--text-dark); line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+  .section-sub {
+    font-size: 0.92rem; color: var(--text-light); line-height: 1.7;
+    max-width: 520px; font-weight: 300;
+  }
+  .section-header { margin-bottom: 60px; }
+
+  /* ── STATS / REACH ── */
+  #reach {
+    background: var(--lav-ghost);
+    border-top: 1px solid var(--lav-pale);
+    border-bottom: 1px solid var(--lav-pale);
+  }
+  .reach-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    align-items: center; max-width: 1100px; margin: 0 auto;
+  }
+  .stats-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px;
+  }
+  .stat-card {
+    background: var(--white); border-radius: 20px;
+    padding: 28px 24px;
+    border: 1px solid var(--lav-pale);
+    box-shadow: 0 4px 20px rgba(179,176,245,0.15);
+    transition: transform .2s;
+  }
+  .stat-card:hover { transform: translateY(-4px); }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem; font-weight: 400; color: var(--text-dark);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label {
+    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-light); margin-top: 6px; font-weight: 500;
+  }
+  .stat-bar-wrap { margin-top: 40px; }
+  .stat-bar-row { margin-bottom: 18px; }
+  .stat-bar-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.78rem; color: var(--text-mid); margin-bottom: 7px;
+    font-weight: 500;
+  }
+  .stat-bar {
+    height: 6px; background: var(--lav-pale); border-radius: 10px; overflow: hidden;
+  }
+  .stat-bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--lav-deep), var(--accent));
+    border-radius: 10px; transition: width 1.5s ease;
+  }
+  .reach-platforms { display: flex; gap: 16px; margin-top: 28px; flex-wrap: wrap; }
+  .platform-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--white); border: 1.5px solid var(--lav-soft);
+    border-radius: 50px; padding: 8px 18px;
+    font-size: 0.78rem; font-weight: 500; color: var(--text-mid);
+  }
+  .platform-pill i { color: var(--accent); }
+
+  /* ── VIDEO SHOWCASE ── */
+  #videos { background: var(--white); }
+  .video-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .video-card {
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--lav-pale);
+    background: var(--lav-ghost);
+    transition: transform .25s, box-shadow .25s;
+    cursor: pointer;
+  }
+  .video-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(179,176,245,0.3); }
+  .video-thumb {
+    aspect-ratio: 9/16; background: linear-gradient(160deg, var(--lav-soft), var(--lav-mid));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .video-thumb::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(42,39,96,0.5));
+  }
+  .play-btn {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 1.2rem; position: relative; z-index: 1;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .video-brand {
+    position: absolute; bottom: 16px; left: 16px; right: 16px; z-index: 1;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.9); font-weight: 500;
+  }
+  .video-meta {
+    padding: 18px 20px;
+  }
+  .video-views {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.78rem; color: var(--text-light); margin-bottom: 6px;
+  }
+  .video-views i { color: var(--accent); font-size: 0.7rem; }
+  .video-title {
+    font-size: 0.88rem; font-weight: 500; color: var(--text-dark);
+  }
+
+  /* ── PORTFOLIO TABS ── */
+  #portfolio { background: var(--lav-ghost); }
+  .tabs-header {
+    display: flex; gap: 0; margin-bottom: 48px;
+    border: 1.5px solid var(--lav-soft); border-radius: 50px; overflow: hidden;
+    width: fit-content;
+  }
+  .tab-btn {
+    padding: 12px 32px; border: none; background: transparent;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500; color: var(--text-light); cursor: pointer;
+    transition: all .2s; font-family: 'Helvetica Neue', sans-serif;
+  }
+  .tab-btn.active { background: var(--lav-deep); color: var(--white); }
+  .tab-btn:hover:not(.active) { background: var(--lav-pale); color: var(--text-dark); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Projects grid */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .project-card {
+    border-radius: 18px; overflow: hidden;
+    border: 1px solid var(--lav-pale); background: var(--white);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .project-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(179,176,245,0.25); }
+  .project-img {
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, var(--lav-soft), var(--lav-mid));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-light); font-size: 0.8rem; letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .project-info { padding: 20px; }
+  .project-brand {
+    font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 6px;
+  }
+  .project-name {
+    font-size: 0.92rem; font-weight: 500; color: var(--text-dark); margin-bottom: 8px;
+  }
+  .project-stats {
+    font-size: 0.75rem; color: var(--text-light);
+    display: flex; gap: 14px;
+  }
+
+  /* Testimonials */
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .testi-card {
+    background: var(--white); border-radius: 20px; padding: 32px 28px;
+    border: 1px solid var(--lav-pale);
+    box-shadow: 0 4px 20px rgba(179,176,245,0.1);
+    transition: transform .2s;
+  }
+  .testi-card:hover { transform: translateY(-4px); }
+  .testi-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--lav-mid); line-height: 1;
+    margin-bottom: 16px;
+  }
+  .testi-text {
+    font-size: 0.88rem; line-height: 1.7; color: var(--text-mid);
+    font-weight: 300; margin-bottom: 24px;
+  }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--lav-deep), var(--lav-mid));
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    color: var(--white); font-size: 0.75rem; font-weight: 600;
+  }
+  .testi-name {
+    font-size: 0.82rem; font-weight: 500; color: var(--text-dark);
+  }
+  .testi-brand { font-size: 0.72rem; color: var(--text-light); }
+  .stars { color: var(--lav-deep); font-size: 0.7rem; margin-bottom: 4px; letter-spacing: 2px; }
+
+  /* Photos grid */
+  .photos-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+  .photo-item {
+    border-radius: 14px; overflow: hidden;
+    background: linear-gradient(135deg, var(--lav-soft), var(--lav-deep));
+    transition: transform .2s;
+  }
+  .photo-item:hover { transform: scale(1.02); }
+  .photo-item:nth-child(1) { grid-column: span 2; aspect-ratio: 2/1; }
+  .photo-item:nth-child(5) { grid-column: span 2; aspect-ratio: 2/1; }
+  .photo-item { aspect-ratio: 1; }
+  .photo-inner {
+    width: 100%; height: 100%; min-height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--lav-soft), var(--lav-mid));
+    color: var(--text-light); font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── PACKAGES ── */
+  #packages { background: var(--white); }
+  .packages-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .pkg-card {
+    border-radius: 24px; overflow: hidden;
+    border: 1.5px solid var(--lav-pale);
+    transition: transform .25s, box-shadow .25s;
+    background: var(--white);
+  }
+  .pkg-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(179,176,245,0.25); }
+  .pkg-card.featured {
+    border-color: var(--lav-deep);
+    background: linear-gradient(160deg, var(--lav-ghost), var(--white));
+  }
+  .pkg-header {
+    padding: 32px 28px 24px;
+    border-bottom: 1px solid var(--lav-pale);
+  }
+  .pkg-badge {
+    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: 10px;
+  }
+  .pkg-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem; font-weight: 400; color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+  .pkg-tagline {
+    font-size: 0.82rem; color: var(--text-light); line-height: 1.5; font-weight: 300;
+  }
+  .pkg-body { padding: 28px; }
+  .pkg-feature {
+    display: flex; gap: 10px; align-items: flex-start;
+    margin-bottom: 14px; font-size: 0.84rem; color: var(--text-mid);
+    line-height: 1.5;
+  }
+  .pkg-check {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--lav-pale); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem; flex-shrink: 0; margin-top: 1px;
+  }
+  .pkg-footer { padding: 0 28px 28px; }
+  .pkg-cta {
+    width: 100%; padding: 13px; border-radius: 50px;
+    border: 1.5px solid var(--lav-deep); background: transparent;
+    color: var(--lav-deep); font-size: 0.78rem; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 500; cursor: pointer;
+    transition: all .2s; font-family: 'Helvetica Neue', sans-serif;
+  }
+  .pkg-cta:hover, .pkg-card.featured .pkg-cta {
+    background: var(--lav-deep); color: var(--white);
+  }
+
+  /* ── SMALL BUSINESS OFFERS ── */
+  #offers { background: var(--lav-ghost); }
+  .offers-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+    max-width: 900px;
+  }
+  .offer-card {
+    background: var(--white); border-radius: 20px; padding: 32px;
+    border: 1px solid var(--lav-pale);
+    display: flex; gap: 20px;
+    transition: transform .2s;
+  }
+  .offer-card:hover { transform: translateY(-4px); }
+  .offer-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--lav-ghost); border: 1px solid var(--lav-pale);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 1.3rem; flex-shrink: 0;
+  }
+  .offer-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 400; color: var(--text-dark); margin-bottom: 8px;
+  }
+  .offer-desc {
+    font-size: 0.83rem; color: var(--text-light); line-height: 1.6; font-weight: 300;
+  }
+
+  /* ── CONTACT / CONNECT ── */
+  #contact { background: var(--white); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px;
+    max-width: 1100px; margin: 0 auto; align-items: start;
+  }
+  .contact-methods { margin-top: 36px; }
+  .contact-method {
+    display: flex; align-items: center; gap: 18px;
+    padding: 18px 0; border-bottom: 1px solid var(--lav-pale);
+    text-decoration: none; color: var(--text-dark);
+    transition: color .2s;
+  }
+  .contact-method:hover { color: var(--accent); }
+  .contact-method:hover .method-icon { background: var(--lav-deep); color: var(--white); }
+  .method-icon {
+    width: 46px; height: 46px; border-radius: 14px;
+    background: var(--lav-ghost); border: 1px solid var(--lav-pale);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 1.1rem; flex-shrink: 0;
+    transition: all .2s;
+  }
+  .method-label {
+    font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-light); font-weight: 500; margin-bottom: 3px;
+  }
+  .method-value {
+    font-size: 0.9rem; font-weight: 500; color: inherit;
+  }
+
+  /* ── COLLAB FORM ── */
+  .collab-form { background: var(--lav-ghost); border-radius: 24px; padding: 40px; }
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 400; margin-bottom: 28px; color: var(--text-dark);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block; font-size: 0.7rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-mid); font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 13px 18px;
+    border: 1.5px solid var(--lav-soft); border-radius: 12px;
+    background: var(--white); color: var(--text-dark);
+    font-family: 'Helvetica Neue', sans-serif; font-size: 0.88rem;
+    outline: none; transition: border-color .2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--lav-deep); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select { cursor: pointer; }
+  .form-submit {
+    width: 100%; padding: 15px;
+    background: var(--lav-deep); color: var(--white);
+    border: none; border-radius: 50px; font-size: 0.8rem;
+    letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+    cursor: pointer; transition: all .2s; font-family: 'Helvetica Neue', sans-serif;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--accent); transform: translateY(-2px); }
+  .form-note {
+    font-size: 0.72rem; color: var(--text-light); text-align: center;
+    margin-top: 14px; line-height: 1.5;
+  }
+  #form-success {
+    display: none; text-align: center; padding: 32px;
+    color: var(--text-dark);
+  }
+  #form-success i { font-size: 2.5rem; color: var(--lav-deep); margin-bottom: 16px; display: block; }
+  #form-success p { font-size: 0.9rem; color: var(--text-mid); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark); color: var(--lav-ghost);
+    padding: 60px; text-align: center;
+  }
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; margin-bottom: 16px;
+    color: var(--white);
+  }
+  .footer-name em { font-style: italic; color: var(--lav-mid); }
+  .footer-tagline {
+    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-light); margin-bottom: 32px;
+  }
+  .footer-socials { display: flex; gap: 14px; justify-content: center; margin-bottom: 36px; }
+  .footer-social {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--lav-mid); font-size: 0.95rem; text-decoration: none;
+    transition: all .2s;
+  }
+  .footer-social:hover { background: var(--lav-deep); color: var(--white); }
+  .footer-copy {
+    font-size: 0.72rem; color: rgba(255,255,255,0.3); letter-spacing: 0.06em;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .reach-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .packages-grid, .video-grid, .projects-grid,
+    .testimonials-grid, .offers-grid { grid-template-columns: 1fr; }
+    .photos-grid { grid-template-columns: repeat(2, 1fr); }
+    .photos-grid .photo-item:nth-child(1),
+    .photos-grid .photo-item:nth-child(5) { grid-column: span 1; }
+    .form-row { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">ugc<em>byrimsha</em></a>
+  <ul class="nav-links">
+    <li><a href="#reach">Reach</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Let's Collab</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">✦ Available for Collaborations</div>
+    <h1 class="hero-name">Rimsha<br><em>Creates.</em></h1>
+    <p class="hero-sub">UGC Content Creator · @ugcbyrimsha</p>
+    <p class="hero-desc">
+      Authentic, aesthetic, and conversion-driven content — crafted for brands that want to connect with real audiences and tell real stories.
+    </p>
+    <div class="hero-btns">
+      <a href="#packages" class="btn-primary">View Packages</a>
+      <a href="#contact" class="btn-outline">Work With Me</a>
+    </div>
+    <div class="social-strip">
+      <a href="https://instagram.com/ugcbyrimsha" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/923000000000" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://facebook.com/" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://linkedin.com/" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://tiktok.com/" target="_blank" class="social-link"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- REACH & INSIGHTS -->
+<section id="reach">
+  <div class="reach-grid">
+    <div class="reveal">
+      <p class="section-tag">✦ Instagram Insights</p>
+      <h2 class="section-title">Real <em>Reach,</em><br>Real Results.</h2>
+      <p class="section-sub">Numbers that speak for themselves. Every campaign is backed by authentic engagement and a community that trusts my voice.</p>
+      <div class="reach-platforms">
+        <span class="platform-pill"><i class="fab fa-instagram"></i> Instagram</span>
+        <span class="platform-pill"><i class="fab fa-tiktok"></i> TikTok</span>
+        <span class="platform-pill"><i class="fab fa-youtube"></i> YouTube Shorts</span>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num">10<span>K</span></div>
+          <div class="stat-label">Instagram Followers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1<span>M+</span></div>
+          <div class="stat-label">Monthly Reach</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">8.2<span>%</span></div>
+          <div class="stat-label">Avg. Engagement Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">50<span>+</span></div>
+          <div class="stat-label">Brand Collabs</div>
+        </div>
+      </div>
+      <div class="stat-bar-wrap">
+        <div class="stat-bar-row">
+          <div class="stat-bar-label"><span>Women 18–34</span><span>68%</span></div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width:68%"></div></div>
+        </div>
+        <div class="stat-bar-row">
+          <div class="stat-bar-label"><span>Pakistan Audience</span><span>72%</span></div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width:72%"></div></div>
+        </div>
+        <div class="stat-bar-row">
+          <div class="stat-bar-label"><span>Profile Visits / Month</span><span>85%</span></div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width:85%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO SHOWCASE -->
+<section id="videos">
+  <div class="section-header reveal">
+    <p class="section-tag">✦ Brand Videos</p>
+    <h2 class="section-title">Content That <em>Converts.</em></h2>
+    <p class="section-sub">A selection of UGC videos created for brands — scroll-stopping, authentic, and built for performance.</p>
+  </div>
+  <div class="video-grid">
+    <div class="video-card reveal">
+      <div class="video-thumb">
+        <div class="play-btn"><i class="fas fa-play"></i></div>
+        <div class="video-brand">Skincare · Brand Name</div>
+      </div>
+      <div class="video-meta">
+        <div class="video-views"><i class="fas fa-eye"></i> 320K views</div>
+        <div class="video-title">Morning Routine Reel — Product Review</div>
+      </div>
+    </div>
+    <div class="video-card reveal reveal-delay-1">
+      <div class="video-thumb" style="background: linear-gradient(160deg, var(--lav-mid), var(--lav-deep));">
+        <div class="play-btn"><i class="fas fa-play"></i></div>
+        <div class="video-brand">Fashion · Brand Name</div>
+      </div>
+      <div class="video-meta">
+        <div class="video-views"><i class="fas fa-eye"></i> 210K views</div>
+        <div class="video-title">OOTD Styling Video — Collection Launch</div>
+      </div>
+    </div>
+    <div class="video-card reveal reveal-delay-2">
+      <div class="video-thumb" style="background: linear-gradient(160deg, var(--lav-pale), var(--lav-soft));">
+        <div class="play-btn"><i class="fas fa-play"></i></div>
+        <div class="video-brand">Food & Bev · Brand Name</div>
+      </div>
+      <div class="video-meta">
+        <div class="video-views"><i class="fas fa-eye"></i> 180K views</div>
+        <div class="video-title">Unboxing + Honest Review — Campaign Video</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO TABS -->
+<section id="portfolio">
+  <div class="section-header reveal">
+    <p class="section-tag">✦ Portfolio</p>
+    <h2 class="section-title">My Best <em>Work.</em></h2>
+  </div>
+  <div class="tabs-header">
+    <button class="tab-btn active" onclick="switchTab('projects', this)">Best Projects</button>
+    <button class="tab-btn" onclick="switchTab('testimonials', this)">Testimonials</button>
+    <button class="tab-btn" onclick="switchTab('photos', this)">Photos</button>
+  </div>
+
+  <!-- Projects -->
+  <div id="tab-projects" class="tab-content active">
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-img">Project Photo</div>
+        <div class="project-info">
+          <div class="project-brand">Skincare Brand</div>
+          <div class="project-name">Serum Launch Campaign</div>
+          <div class="project-stats"><span>📹 3 Videos</span><span>👁 450K Reach</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img" style="background: linear-gradient(135deg, var(--lav-deep), var(--lav-soft));">Project Photo</div>
+        <div class="project-info">
+          <div class="project-brand">Fashion Label</div>
+          <div class="project-name">Summer Collection Drop</div>
+          <div class="project-stats"><span>📹 5 Videos</span><span>👁 380K Reach</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img" style="background: linear-gradient(135deg, var(--lav-pale), var(--lav-mid));">Project Photo</div>
+        <div class="project-info">
+          <div class="project-brand">Wellness Brand</div>
+          <div class="project-name">Product Review Series</div>
+          <div class="project-stats"><span>📹 4 Videos</span><span>👁 290K Reach</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img" style="background: linear-gradient(135deg, var(--lav-mid), var(--lav-ghost));">Project Photo</div>
+        <div class="project-info">
+          <div class="project-brand">Food Brand</div>
+          <div class="project-name">Unboxing & Taste Test</div>
+          <div class="project-stats"><span>📹 2 Videos</span><span>👁 210K Reach</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img" style="background: linear-gradient(135deg, var(--lav-soft), var(--lav-deep));">Project Photo</div>
+        <div class="project-info">
+          <div class="project-brand">Home Décor</div>
+          <div class="project-name">Lifestyle Integration Reel</div>
+          <div class="project-stats"><span>📹 3 Videos</span><span>👁 175K Reach</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img">Project Photo</div>
+        <div class="project-info">
+          <div class="project-brand">Jewelry Brand</div>
+          <div class="project-name">New Collection Showcase</div>
+          <div class="project-stats"><span>📹 6 Videos</span><span>👁 520K Reach</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div id="tab-testimonials" class="tab-content">
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Rimsha delivered exactly what we needed — authentic, scroll-stopping content that drove real conversions. Our campaign saw a 3x increase in clicks from her videos alone. Will absolutely work with her again.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SA</div>
+          <div>
+            <div class="testi-name">Sara A.</div>
+            <div class="testi-brand">Marketing Manager · Skincare Brand</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Working with Rimsha was seamless from start to finish. She understood our brand aesthetic immediately and produced content that felt genuinely on-brand. Our audience loved it!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MK</div>
+          <div>
+            <div class="testi-name">Maria K.</div>
+            <div class="testi-brand">Founder · Fashion Label</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Her creativity and professionalism are unmatched. Rimsha not only met the deadline but exceeded every expectation — the reel she made for us hit 200K views in the first week.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">ZB</div>
+          <div>
+            <div class="testi-name">Zara B.</div>
+            <div class="testi-brand">Brand Manager · Wellness Co.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photos -->
+  <div id="tab-photos" class="tab-content">
+    <div class="photos-grid">
+      <div class="photo-item"><div class="photo-inner">Best Shot</div></div>
+      <div class="photo-item"><div class="photo-inner">Portrait</div></div>
+      <div class="photo-item"><div class="photo-inner">Lifestyle</div></div>
+      <div class="photo-item"><div class="photo-inner">Brand Photo</div></div>
+      <div class="photo-item"><div class="photo-inner">Campaign</div></div>
+      <div class="photo-item"><div class="photo-inner">Product</div></div>
+      <div class="photo-item"><div class="photo-inner">Editorial</div></div>
+      <div class="photo-item"><div class="photo-inner">Behind Scenes</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="section-header reveal" style="text-align:center; display:flex; flex-direction:column; align-items:center;">
+    <p class="section-tag">✦ Video Packages</p>
+    <h2 class="section-title">Choose Your <em>Package.</em></h2>
+    <p class="section-sub">Three tailored video packages designed to fit your brand's goals and budget. All content is original, high-quality, and ready to post.</p>
+  </div>
+  <div class="packages-grid">
+    <div class="pkg-card reveal">
+      <div class="pkg-header">
+        <div class="pkg-badge">✦ Starter</div>
+        <div class="pkg-name">The Spark</div>
+        <p class="pkg-tagline">Perfect for brands trying UGC for the first time — minimal risk, maximum impact.</p>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-feature"><div class="pkg-check"><i class="fas fa-check"></i></div>1 × Short-form Video (Reel/TikTok)</div>
+        <div class="pkg-feature"><div class="pkg-check"><i class="fas fa-check"></i></div>Up to 30 seconds, scripted + edited</div>
+        <div class="pkg-feature"><div class="pkg-check"><i class="fas fa-check"></i></div>1 revision round included</div>
+        <div class="pkg-feature"><div class="pkg-check"><i class="fas fa-check"></i></div>Delivery within 5–7 business days</div>
+        <div class="pkg-feature"><div class="pkg-check"><i class="fas fa-check"></i></div>Full commercial usage rights</div>
+      </div>
+      <div class="pkg-footer">
+        <button class="pkg-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+      </div>
+    </div>
+
+    <div class="pkg-card featured reveal reveal-delay-1">
+      <div class="pkg-header">
+        <div class="pkg-badge">✦ Most Popular</div>
+        <div class="pkg-name">The Glow Up</div>
+        <p class="pkg-tagline">For brands ready to scale — a full mini-campaign that builds real momentum.</p>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-feature"><div class="pkg-check"><i class="fas fa-check"></i></div>3 × Short-form Videos (Reels/TikTok)</div>
+        <div class="pkg-feature"><div class="pkg-check"><i class="fas fa-check"></i></div>Mix of review, unboxing & lifestyle</div>
+        <div class="pkg-feature"><div class="pkg-check"></div>2 revision rounds per video</div>
+        <div class="pkg-feature"><div class="pkg-check"><i class="fas fa-check"></i></div>Captions + hashtag strategy included</div>
+        <div class="pkg-feature"><div class="pkg-check"><i class="fas fa-check"></i></div>Delivery within 7–10 business days</div>
+        <div class="pkg-feature"><div class="pkg-check"><i class="fas fa-check"></i></div>Full commercial usage rights</div>
+      </div>
+      <div class="pkg-footer">
+        <button class="pkg-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+      </div>
+    </div>
+
+    <div class="pkg-card reveal reveal-delay-2">
+      <div class="pkg-header">
+        <div class="pkg-badge">✦ Premium</div>
+        <div class="pkg-name">The Full Edit</div>
+        <p class="pkg-tagline">The complete UGC experience — for brands that want consistent, high-converting content at scale.</p>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-feature"><div class="pkg-check"><i class="fas fa-check"></i></div>6 × Short-form Videos</div>
+        <div class="pkg-feature"><div class="pkg-check"><i class="fas fa-check"></i></div>Long-form + short-form mix available</div>
+        <div class="pkg-feature"><div class="pkg-check"><i class="fas fa-check"></i></div>Unlimited revisions</div>
+        <div class="pkg-feature"><div class="pkg-check"><i class="fas fa-check"></i></div>Strategy call + content brief</div>
+        <div class="pkg-feature"><div class="pkg-check"><i class="fas fa-check"></i></div>Priority delivery (5–7 days)</div>
+        <div class="pkg-feature"><div class="pkg-check"><i class="fas fa-check"></i></div>Full commercial + whitelisting rights</div>
+      </div>
+      <div class="pkg-footer">
+        <button class="pkg-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SMALL BUSINESS OFFERS -->
+<section id="offers">
+  <div class="section-header reveal">
+    <p class="section-tag">✦ Small Business Specials</p>
+    <h2 class="section-title">Built for <em>Small Brands.</em></h2>
+    <p class="section-sub">Special, flexible offers designed for small businesses and startups who want professional UGC without the big-agency price tag.</p>
+  </div>
+  <div class="offers-grid">
+    <div class="offer-card reveal">
+      <div class="offer-icon"><i class="fas fa-seedling"></i></div>
+      <div>
+        <div class="offer-title">Starter Bundle</div>
+        <p class="offer-desc">2 short videos + 5 static photos for your new product. Ideal for launch week. Affordable, fast turnaround, ready to post across all platforms.</p>
+      </div>
+    </div>
+    <div class="offer-card reveal reveal-delay-1">
+      <div class="offer-icon"><i class="fas fa-store"></i></div>
+      <div>
+        <div class="offer-title">Monthly Retainer</div>
+        <p class="offer-desc">Consistent monthly content — 4 videos per month at a discounted rate. Perfect for brands that post regularly and want to maintain a fresh, authentic feed.</p>
+      </div>
+    </div>
+    <div class="offer-card reveal reveal-delay-2">
+      <div class="offer-icon"><i class="fas fa-gift"></i></div>
+      <div>
+        <div class="offer-title">Gifting Collab</div>
+        <p class="offer-desc">Send your product and receive honest, organic UGC in return. Perfect for new brands building their content library without a large upfront budget.</p>
+      </div>
+    </div>
+    <div class="offer-card reveal reveal-delay-3">
+      <div class="offer-icon"><i class="fas fa-bolt"></i></div>
+      <div>
+        <div class="offer-title">Rush Delivery</div>
+        <p class="offer-desc">Need content fast? Rush packages available with 48–72 hour delivery for urgent campaigns, product drops, or last-minute social needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + FORM -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="reveal">
+        <p class="section-tag">✦ Let's Connect</p>
+        <h2 class="section-title">Ready to <em>Create</em><br>Together?</h2>
+        <p class="section-sub">Reach out through any of the channels below, or fill out the collaboration form and I'll get back to you with everything you need.</p>
+      </div>
+      <div class="contact-methods">
+        <a href="https://wa.me/923000000000" target="_blank" class="contact-method reveal">
+          <div class="method-icon"><i class="fab fa-whatsapp"></i></div>
+          <div>
+            <div class="method-label">WhatsApp</div>
+            <div class="method-value">+92 300 000 0000</div>
+          </div>
+        </a>
+        <a href="mailto:rimsha@ugcbyrimsha.com" class="contact-method reveal reveal-delay-1">
+          <div class="method-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <div class="method-label">Email</div>
+            <div class="method-value">rimsha@ugcbyrimsha.com</div>
+          </div>
+        </a>
+        <a href="https://instagram.com/ugcbyrimsha" target="_blank" class="contact-method reveal reveal-delay-2">
+          <div class="method-icon"><i class="fab fa-instagram"></i></div>
+          <div>
+            <div class="method-label">Instagram DM</div>
+            <div class="method-value">@ugcbyrimsha</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/" target="_blank" class="contact-method reveal reveal-delay-3">
+          <div class="method-icon"><i class="fab fa-linkedin-in"></i></div>
+          <div>
+            <div class="method-label">LinkedIn</div>
+            <div class="method-value">Rimsha · UGC Creator</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="collab-form">
+        <div class="form-title">Collaboration Form</div>
+        <div id="form-fields">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" id="f-name" placeholder="Full name">
+            </div>
+            <div class="form-group">
+              <label>Brand / Company</label>
+              <input type="text" id="f-brand" placeholder="Your brand name">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="f-email" placeholder="you@brand.com">
+            </div>
+            <div class="form-group">
+              <label>WhatsApp / Phone</label>
+              <input type="tel" id="f-phone" placeholder="+92 ...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Package Interested In</label>
+            <select id="f-package">
+              <option value="">Select a package...</option>
+              <option>The Spark (Starter)</option>
+              <option>The Glow Up (Popular)</option>
+              <option>The Full Edit (Premium)</option>
+              <option>Small Business — Gifting Collab</option>
+              <option>Small Business — Monthly Retainer</option>
+              <option>Custom / Not sure yet</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>What will you be providing?</label>
+            <textarea id="f-providing" placeholder="e.g. skincare product, fashion items, food samples — describe what you'll send or provide..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Campaign Goal / Brief</label>
+            <textarea id="f-brief" placeholder="Tell me about your brand, campaign goals, posting timeline, or anything else helpful..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Instagram / Social Handle (optional)</label>
+            <input type="text" id="f-handle" placeholder="@yourbrand">
+          </div>
+          <button class="form-submit" onclick="submitForm()">Send Collaboration Request ✦</button>
+          <p class="form-note">I'll review your request and reply within 24–48 hours via email or WhatsApp. All submissions are kept confidential.</p>
+          <p class="form-note" style="margin-top:6px; color: var(--lav-deep);">📊 Responses are saved to Google Sheets for easy tracking.</p>
+        </div>
+        <div id="form-success">
+          <i class="fas fa-check-circle"></i>
+          <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; margin-bottom:10px;">Request Sent!</h3>
+          <p>Thank you for reaching out. I'll review your collaboration request and get back to you within 24–48 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">ugc<em>byrimsha</em></div>
+  <div class="footer-tagline">UGC Content Creator · Pakistan</div>
+  <div class="footer-socials">
+    <a href="https://instagram.com/ugcbyrimsha" target="_blank" class="footer-social"><i class="fab fa-instagram"></i></a>
+    <a href="https://wa.me/923000000000" target="_blank" class="footer-social"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://facebook.com/" target="_blank" class="footer-social"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://linkedin.com/" target="_blank" class="footer-social"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://tiktok.com/" target="_blank" class="footer-social"><i class="fab fa-tiktok"></i></a>
+  </div>
+  <div class="footer-copy">© 2025 UGC by Rimsha · All rights reserved</div>
+</footer>
+
+<script>
+// Tab switching
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// Form submit (Google Sheets-ready)
+function submitForm() {
+  const data = {
+    name:       document.getElementById('f-name').value,
+    brand:      document.getElementById('f-brand').value,
+    email:      document.getElementById('f-email').value,
+    phone:      document.getElementById('f-phone').value,
+    package:    document.getElementById('f-package').value,
+    providing:  document.getElementById('f-providing').value,
+    brief:      document.getElementById('f-brief').value,
+    handle:     document.getElementById('f-handle').value,
+    timestamp:  new Date().toISOString()
+  };
+
+  if (!data.name || !data.email || !data.brand) {
+    alert('Please fill in at least your name, brand, and email.');
+    return;
+  }
+
+  // ── TO CONNECT GOOGLE SHEETS ──────────────────────────────
+  // 1. Create a Google Apps Script Web App from your Sheet
+  // 2. Replace the URL below with your deployed script URL
+  // 3. The script should accept POST with JSON and append a row
+  const SHEETS_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+
+  if (SHEETS_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+    fetch(SHEETS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).catch(err => console.log('Sheets error:', err));
+  }
+
+  // Show success message
+  document.getElementById('form-fields').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+  console.log('Form data (for Sheets):', data);
+}
+</script>
+</body>
+</html>
